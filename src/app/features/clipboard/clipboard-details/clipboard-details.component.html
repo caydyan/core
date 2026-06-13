@@ -73,6 +73,32 @@
             <div class="default">No Bitcoin/Nostr content detected.</div>
         }
     </div>
+    @if (clipboardItem) {
+        <div class="context-note">
+            <div class="context-title">Detected locally</div>
+            @if (isWalletAddressClipboardItem(clipboardItem)) {
+                <div class="context-copy">
+                    Branta matched this clipboard value as a Bitcoin address. Verify it before sending funds.
+                </div>
+            } @else if (isBolt11ClipboardItem(clipboardItem)) {
+                <div class="context-copy">
+                    Branta matched this clipboard value as a Lightning invoice. Check amount, memo, and expiry before paying.
+                </div>
+            } @else if (isPaymentClipboardItem(clipboardItem)) {
+                <div class="context-copy">
+                    Branta found matching payment metadata for this clipboard value.
+                </div>
+            } @else if (clipboardItem.private) {
+                <div class="context-copy warning">
+                    This looks private. Do not share it, and clear it from your clipboard when finished.
+                </div>
+            } @else {
+                <div class="context-copy">
+                    Branta recognized this clipboard value. Review the details before using it.
+                </div>
+            }
+        </div>
+    }
     @if (clipboardItem && (clipboardItem.type == 'Address' || clipboardItem.type == 'Bolt11')) {
         <div class="verify-container">
             <button mat-button color="primary" (click)="onVerify()">Verify with Branta Guardrail</button>

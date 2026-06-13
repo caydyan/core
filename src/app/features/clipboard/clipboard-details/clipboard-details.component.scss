@@ -63,6 +63,29 @@
             color: $text-gray;
         }
     }
+
+    .context-note {
+        border-top: 1px solid $border-color;
+        margin-top: 16px;
+        padding-top: 16px;
+
+        .context-title {
+            color: $primary-color;
+            font-size: 12px;
+            letter-spacing: 0.6px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .context-copy {
+            color: $text-gray;
+            line-height: 20px;
+
+            &.warning {
+                color: $error-color;
+            }
+        }
+    }
 }
 
 .value {
